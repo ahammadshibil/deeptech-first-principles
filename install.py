@@ -17,11 +17,13 @@ def install(destination):
     files = {Path(name, "SKILL.md"): ROOT / "skills" / name / "SKILL.md" for name in SKILLS}
     script = Path("second-read/scripts/review.py")
     files[script] = ROOT / "skills" / script
+    for name in ("evidence.py", "review_contract.py"):
+        files[script.with_name(name)] = ROOT / "skills" / script.with_name(name)
     for name in ("deep-tech.md", "pre-seed.md", "round.md", "sectors.md"):
         guide = Path("second-read/references", name)
         files[guide] = ROOT / "skills" / guide
     files[Path("second-read/LICENSE")] = ROOT / "LICENSE"
-    for name in EXAMPLES + DEEP_TECH_EXAMPLES + PRE_SEED_EXAMPLES:
+    for name in EXAMPLES + DEEP_TECH_EXAMPLES + PRE_SEED_EXAMPLES + ("tray.json", "passages.json", "attempts.json"):
         files[Path("second-read/examples", name)] = ROOT / "examples" / name
 
     # Check every destination before writing. Never replace a local edit.

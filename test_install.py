@@ -68,6 +68,11 @@ class InstallTests(unittest.TestCase):
                 )
                 self.assertEqual(deep_prompt, subprocess.check_output(
                     [sys.executable, "-I", "review.py", "examples/deep-tech.json"], cwd=ROOT))
+                evidence = subprocess.check_output(
+                    [sys.executable, "-I", "scripts/review.py", "--evidence", "examples/tray.json"],
+                    cwd=dest / "second-read",
+                )
+                self.assertIn(b"relative reduction 0%", evidence)
                 again = self.run_install(folder)
                 self.assertEqual(again.returncode, 0, again.stderr)
                 self.assertIn("0 new files", again.stdout)

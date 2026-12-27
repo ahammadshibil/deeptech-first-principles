@@ -1,0 +1,42 @@
+{
+  "schema_version": "ac.attempts.v1",
+  "claim_id": "tray-errors",
+  "claim_text": "The picking error rate fell by 40%.",
+  "visibility": "private",
+  "config": {
+    "seed_mode": "fixed"
+  },
+  "attempts": [
+    {
+      "attempt_id": "fixture-1",
+      "seed": 7,
+      "status": "ok",
+      "label": "supports"
+    },
+    {
+      "attempt_id": "fixture-2",
+      "seed": 7,
+      "status": "timeout",
+      "label": null
+    },
+    {
+      "attempt_id": "fixture-3",
+      "seed": 7,
+      "status": "ok",
+      "label": "contradicts"
+    }
+  ],
+  "totals": {
+    "requested": 3,
+    "succeeded": 2,
+    "failed": 1
+  },
+  "label_changes": [
+    {
+      "from_attempt_id": "fixture-1",
+      "to_attempt_id": "fixture-3",
+      "from_label": "supports",
+      "to_label": "contradicts"
+    }
+  ]
+}

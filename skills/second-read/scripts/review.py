@@ -447,6 +447,11 @@ def forecast(before, after, outcomes):
 
 
 def main():
+    if sys.argv[1:2] == ["--evidence"]:
+        # The root wrapper and isolated (-I) installs both omit this directory.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from evidence import run
+        return run(sys.argv[2:], read)
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--backtest", action="store_true", help="compare votes.json committee.json")

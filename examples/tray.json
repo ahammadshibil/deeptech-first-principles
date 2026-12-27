@@ -1,0 +1,21 @@
+{
+  "review_id": "tray-v1",
+  "claim_id": "tray-errors",
+  "claim_text": "The picking error rate fell by 40%.",
+  "revision": 1,
+  "supersedes": null,
+  "periods": [
+    "Before the pilot",
+    "During the pilot"
+  ],
+  "unit": "orders",
+  "metric": "picking error",
+  "sources": [
+    {
+      "source_id": "log",
+      "url": "https://example.org/orders",
+      "quote": "Before the pilot, 10 of 1,000 orders had a picking error. During the pilot, 6 of 600 orders had a picking error.",
+      "text": "Order audit. Before the pilot, 10 of 1,000 orders had a picking error. During the pilot, 6 of 600 orders had a picking error."
+    }
+  ]
+}

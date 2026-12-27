@@ -1,5 +1,8 @@
 # Second Read
 
+Try the [offline evidence review](EVIDENCE.md) with `python review.py --evidence examples/tray.json`.
+An exact quotation can still lead to the wrong rate.
+
 **Give your AI a claim, a pile of sources, or a decision you’re about to make. Get back the evidence that could change your mind.**
 
 ## ChatGPT and Claude on the web
