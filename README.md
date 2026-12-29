@@ -12,14 +12,12 @@ Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
 company controls. Apply the sector guidance to what the customer buys.
-For an early company, start with what the founders see and why it matters.
-What could change for an industry if they are right? Separate their claims
-from your own ideas. Quote one choice that shows their judgment if available.
-What have they learned? What could they grow into, with or without our help?
-Before voting, read that evidence twice. Make the case for an outlier and
-the strongest skeptical case. What assumption decides between them?
-Would you back them today? Give a yes or no, the risk you'd take and what would change it.
-Use observations in place of ratings. Only score or discuss terms on request.
+For an early company, use only records available by the decision date.
+What might we overlook? Quote one observation and give the strongest
+other explanation for it. Which question would tell the two apart?
+For claims of learning, show the earlier choice, the feedback and
+the next choice it changed. Leave unsupported claims open.
+Save this read before comparing views. Vote, score or price only on request.
 If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
 ```
@@ -44,7 +42,7 @@ Return one short review. If the user supplies multiple answers, check their quot
 
 ## Deep-tech investing
 
-For an early company, use [the seven questions](#would-i-back-these-founders) below to write one short note. Start with the idea. Show how [two investors could read the same choice](#how-could-two-investors-read-the-same-evidence) before you vote. Separate what the founder has already learned from what you think they might become.
+For an early company, start with [one observation and two readings](#what-might-i-be-misreading). Use [the investment questions](#would-i-back-these-founders) when you want a vote.
 
 **For a historical investment review**, start with the original offer, memo and meeting notes. Keep later reports separate until you save the votes.
 
@@ -72,11 +70,9 @@ Use the sector guidance. Identify the evidence that belongs to each product
 and what could still fail between today's result and the buyer's decision.
 Compare it with the best alternative. Separate technical differentiation,
 defensibility and adoption. What could this round prove that changes the deal?
-For pre-seed or seed, judge the idea and say whether you would back the team.
+For pre-seed or seed, quote one observation and give two readings.
+What could we overlook? Which question could distinguish the readings?
 Separate what founders learned on their own from advice they received.
-How have their choices changed? What would realistic investor help change?
-Make the outlier case and the skeptical case from the same passage.
-Name the assumption that decides your vote and what could reverse it.
 Discuss ambition, science, differentiation and potential defensibility.
 Show current evidence separately. Keep scores and deal terms optional.
 If the link fails, apply those questions directly.
@@ -145,9 +141,19 @@ Read the examples below as investor questions. The links explain methods and dis
 
 **Conclude with one immediate funding decision and a separate verdict for each material bet.** State what failure would invalidate the mechanism, what would change the engineering plan and what could leave a viable product with weak economics. Pick the earliest decisive record or outside judgment. A later qualification can wait when this round buys feasibility.
 
+## What might I be misreading?
+
+Start with the original records available by the decision date. Keep them private and respect access and clearance rules. Save this read before seeing other reviewers' scores, interpretations, votes or later outcomes. Disclose prior exposure. Two readings in one note count as one review.
+
+Quote one dated observation, preferably a founder choice. If the date or the choice is missing, say so. What possibility might we overlook if we dismissed it? Give the strongest competing explanation for the same observation. At pre-seed, look for a choice that makes a first repeatable test worth attempting. At seed, ask what held up in use and whose decision changed. The stage label adds no evidence.
+
+Check each founder claim against its own passage. Who chose what? For learning, trace the same person's earlier choice, the new information and the later choice it changed. One dated account can describe all three. Label recollections. Test the link separately after checking the quotes. Could coaching, a different assignment or a change of resources explain the shift? If the choices are unrelated or the link is uncertain, leave growth open without penalty. One change leaves the general rate of learning unknown.
+
+End with one question that distinguishes the two explanations. Say which answer would favour each and what would remain uncertain. Stop here for diligence. Add a vote only when asked.
+
 ## Would I back these founders?
 
-For pre-seed and seed, use only what was knowable at the decision date. Write one short note. Open with the idea, then show **one observation, two readings and a vote**. Draft the outlier and skeptical cases separately from the same record before deciding. Give each a sentence or two. Use the questions below to reason and include only what matters to the vote. Keep scores and deal terms for explicit requests.
+For an explicit vote, use the independent read above. Open with the idea, then show **one observation, two readings and a vote**. Use the questions below to reason and include only what matters to the vote. Keep scores and deal terms for explicit requests.
 
 ### What do the founders see that others might miss?
 
@@ -177,7 +183,7 @@ Look for a choice the founder made before success could explain it. A failed att
 - **Problem choice.** What other worthwhile problem could they have pursued? Why did this constraint deserve years of their time? Would the problem still matter if their favourite approach failed?
 - **Independent judgment.** What was the strongest expert objection? Where did they accept it, push back or ask a better question? Give credit for the reasoning either way.
 - **Drawing people in.** Who chose to contribute scarce time, access or responsibility before the team had much to offer? What persuaded them? Separate an introduction, an offer and a commitment. Account for prior relationships and unequal access to networks.
-- **Learning.** Compare the same person's choices before and after feedback. How much did they learn in the time and opportunities available? Who supplied the insight, and could they apply it elsewhere? Consider coaching, resources and rehearsal. Label retrospective testimony. One snapshot leaves the rate of learning unknown.
+- **Learning.** Who supplied the insight? What would demonstrate that the founder can use it elsewhere?
 
 Connect the most telling choice to the scale of the ambition. If the founder kept developing this ability, what harder problem might they eventually handle? State the assumption behind that possibility. Keep it separate from observed growth. Avoid personality grades and predictions based on confidence, polish or pedigree. At seed, look for a prediction and the choice it changed. At pre-seed, the first scientific answer can still lie ahead.
 
@@ -206,13 +212,13 @@ These are two perspectives in one review. For independent drafts, give separate 
 
 ### Which question carries the most weight?
 
-Weigh the evidence in order. First grant technical success. In the first credible use, what becomes possible or changes enough for someone to act after all costs? Start with the user actually observed. Who authorises a change and what is their alternative, including doing nothing? A more attractive buyer you imagined is a separate hypothesis. If the benefit disappears or anyone can deliver it on equal terms, explain why the team could still keep value before giving weight to traction.
+Return to the user actually observed. Would the benefit justify changing course after all costs, even if the alternative improves? A different user is a hypothesis. What could this team keep if peers had the same inputs?
 
-At pre-seed, give most weight to a consequential insight and the team's ability to learn the missing fact. Identify a choice they made, the critical skill or access the first test requires and a credible way to assemble what is missing. A strong reason to try can outweigh incomplete proof. The first reproducible effect may be what the money buys.
+At pre-seed, the first reproducible effect can still lie ahead. Which founder choice suggests they know how to test the idea? Identify any skill or access still needed and how they could obtain it.
 
-At seed, give more weight to what survived integration and changed a real decision. Which prior assumption was tested, who could judge the result in a relevant setting and what did they do differently? If all that exists is a component result or a friendly trial, say which claim it supports. An evaluator can matter before a purchaser. Ask who retains the rights, feedback or know-how that make a second deployment easier even when a peer gets the same inputs.
+At seed, ask what survived integration. Compare a prediction with what the evaluator actually did. A component test can resolve one uncertainty while leaving adoption open. What knowledge or rights would travel to a second site?
 
-At either stage, identify the earliest premise that would make the remaining work irrelevant. Separate missing evidence from contrary evidence. Do not offset a failed premise with unrelated strengths. Name the risk worth financing, what must already be credible, and whose decision changes on the next result. If the stage is unclear or the label is ahead of the work, show both readings.
+Do not offset a failed premise with unrelated strengths. A missing result leaves the question open. A contrary result should change the inference it bears on. If the stage is uncertain, show both readings.
 
 In the decision, explain why the deciding premise outweighs the strongest competing consideration. Would the vote survive if that other consideration improved but the premise stayed the same?
 
@@ -395,13 +401,34 @@ The example improves from 0.25 to 0.04 on A. B could reverse the result. The com
 
 ### Review a pre-seed or seed round offline
 
-Both company modes start with a cited `idea` object. It asks whether the idea is worth pursuing (`yes`, `no` or `unclear`), with the insight, change, value, ceiling and confidence. When scoring, put the five ambition marks in `idea.points`. The other three scores follow separately. Regenerate prior answers after a prompt change.
+For a diligence question use `"mode": "diligence"` with just `company`, `stage` (`pre-seed` or `seed`) and `sources`. Run `python review.py local/case.json` and then `python review.py local/case.json local/answer.json`. The answer takes `case_id`, the observation's `date` as recorded (or null), one citation in `evidence`, the overlooked possibility in `miss`, its rival in `countercase` and a `team` object. Use `team.revisit` for the question and how to interpret the answers. Save this before comparing opinions.
+
+The round and pre-seed scorecard modes start with a cited `idea` object. It asks whether the idea is worth pursuing (`yes`, `no` or `unclear`), with the insight, change, value and ceiling. When scoring, include confidence and put the five ambition marks in `idea.points`. The other three scores follow separately.
 
 Use `"mode": "round"` for a qualitative decision. By default the reviewer gives an idea verdict, a founding vote (`yes` or `no`), the reasons and what would change the vote. Omit `decision.call` and `decision.price`.
 
 Opt in separately with `"scores": true` for thesis marks or `"pricing": true` for a deal review. Pricing requires `decision.call` (`invest`, `pass` or `unpriced`) and a `decision.price` explanation. A negative founding vote requires a pass. Leave missing terms open unless asked to propose them. The dedicated `pre-seed` scorecard mode still produces scores.
 
-Regenerate older round answers. In `decision.team`, replace the old `signal` rating with an account of a choice (`judgment`) and change over time (`growth`). Use `null` for either when the record is insufficient. Include `coaching`, `revisit` and an `evidence` array of exact source and quote pairs. Only two null observations permit an empty array.
+Regenerate older round answers. Both `team` in diligence and `decision.team` in round mode require `judgment`, `growth` and `revisit`. Round mode adds `coaching`. Replace the shared team evidence list with a citation for each choice. Here is a fictional diligence example.
+
+```json
+{
+  "judgment": {
+    "claim": "The founder sought a record to check the operator's objection.",
+    "choice": {"source": "notes", "quote": "So in June I asked for the shutdown log."}
+  },
+  "growth": {
+    "earlier": {"source": "notes", "quote": "In May I asked about tariffs."},
+    "feedback": {"source": "notes", "quote": "The operator said downtime cost more."},
+    "later": {"source": "notes", "quote": "So in June I asked for the shutdown log."},
+    "link": "The founder reports changing the investigation after hearing the objection.",
+    "alternative": "A coach could have suggested the follow-up."
+  },
+  "revisit": "Who suggested requesting the log? A coach's script would weaken the case for independent judgment."
+}
+```
+
+Use `null` for either unsupported claim. A single choice can support judgment. Two unrelated choices still leave growth open. The script checks the quotes and requires distinct excerpts for earlier choice, feedback and later choice. Review who acted, the order and the causal link separately. One reported change cannot establish a general learning rate.
 
 Put the passage both perspectives interpret first in `decision.evidence`. Write the outlier case in `miss` and the skeptical case in `countercase`. Name the assumption that decides your vote in `opening` and what could change it in `reversal`. The checker verifies fields and quotes and rejects duplicate arguments. You judge whether each interpretation fits the passage.
 

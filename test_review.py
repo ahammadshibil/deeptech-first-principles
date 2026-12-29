@@ -256,7 +256,7 @@ class RoundTests(unittest.TestCase):
         self.decision = dict(bet="yes", call="unpriced", entry="Seed proposal, undated",
                              price="Need the offer and capital to reach a plant decision",
                              reversal="Pass if joint losses erase the savings",
-                             team=dict(judgment=None, growth=None, evidence=[],
+                             team=dict(judgment=None, growth=None,
                                        coaching="I can introduce a plant manager. The founders must choose what to learn.",
                                        revisit="What would make you keep a sealed panel?"),
                              business="Storage panels",
@@ -275,12 +275,12 @@ class RoundTests(unittest.TestCase):
         self.assertIn("decision.team", prompt)
         self.assertIn("Who Gets to Build", prompt)
         team = self.decision["team"] | dict(
-            judgment="The founder used plant records to defend a choice.",
-            evidence=[{"source": "meeting", "quote": source}])
+            judgment=dict(claim="The founder used plant records to defend a choice.",
+                          choice={"source": "meeting", "quote": source}))
         answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
         result = review.check(answer, case, key)
         self.assertIn("sources meeting", result)
-        self.assertIn(team["judgment"], result)
+        self.assertIn(team["judgment"]["claim"], result)
         self.assertIn("Change over time | Not established", result)
         self.assertIn(team["coaching"], result)
         self.assertIn(team["revisit"], result)
@@ -299,7 +299,7 @@ class RoundTests(unittest.TestCase):
             evidence=[citation, *decision["evidence"]],
             miss="The founder could bring repair expertise into design before hiring a team.",
             countercase="The fitter may be doing a friend a favour.",
-            team=decision["team"] | dict(judgment="Used repair logs to interest a fitter.", evidence=[citation]))
+            team=decision["team"] | dict(judgment=dict(claim="Used repair logs to interest a fitter.", choice=citation)))
         answer = dict(case_id=key, idea=idea, decision=decision)
         for vote in ("yes", "no"):
             opening = ("Worth risking a one-off favour." if vote == "yes"
@@ -319,18 +319,43 @@ class RoundTests(unittest.TestCase):
             review.check(answer | {"decision": decision | dict(evidence=changed)}, case, key)
 
     def test_change_can_be_documented_in_one_dated_account(self):
-        source = "In May I asked about power. By June I asked what a shutdown cost."
+        source = "In May I asked about power. The plant said stops cost more. So in June I asked what a shutdown cost."
         case = self.case | {"sources": {"meeting": source, **self.case["sources"]}}
         key, _ = review.prepare(case)
         team = self.decision["team"] | dict(
-            growth="The founder reports changing the question from power to downtime.",
-            evidence=[{"source": "meeting", "quote": source}])
+            growth=dict(earlier=dict(source="meeting", quote="In May I asked about power."),
+                        feedback=dict(source="meeting", quote="The plant said stops cost more."),
+                        later=dict(source="meeting", quote="So in June I asked what a shutdown cost."),
+                        link="The founder reports changing the question after hearing about downtime.",
+                        alternative="A coach might have supplied the new question."))
         answer = self.answer | {"case_id": key, "decision": self.decision | {"team": team}}
-        self.assertIn(team["growth"], review.check(answer, case, key))
+        result = review.check(answer, case, key)
+        self.assertIn(team["growth"]["link"], result)
+        self.assertIn("rate of learning open", result)
+        self.assertIn("Only quote matches were checked", result)
+        for field in ("earlier", "feedback", "later", "link", "alternative"):
+            incomplete = {k: v for k, v in team["growth"].items() if k != field}
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "growth"):
+                review.check(answer | {"decision": self.decision | {"team": team | dict(growth=incomplete)}}, case, key)
+        for field in ("earlier", "feedback", "later"):
+            growth = team["growth"] | {field: dict(source="meeting", quote="Invented")}
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "quote"):
+                review.check(answer | {"decision": self.decision | {"team": team | dict(growth=growth)}}, case, key)
         for field in ("growth", "judgment"):
             incomplete = {k: v for k, v in team.items() if k != field}
             with self.assertRaises(ValueError):
                 review.check(answer | {"decision": self.decision | {"team": incomplete}}, case, key)
+
+    def test_unrelated_team_quote_cannot_substitute_for_a_learning_record(self):
+        quote = self.decision["evidence"][0]
+        claim = "The founder learns rapidly across sites."
+        for delta in (dict(growth=claim, evidence=[quote]),
+                      dict(growth=dict(earlier=quote, feedback=quote, later=quote, link=claim, alternative="Advice")),
+                      dict(judgment=dict(claim=claim, choice=dict(source="team", quote="Invented"))),
+                      dict(judgment=dict(claim=claim))):
+            team = self.decision["team"] | delta
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                review.check(self.answer | {"decision": self.decision | {"team": team}}, self.case, self.case_id)
 
     def test_founder_claim_needs_its_own_quotes_and_a_way_to_reconsider(self):
         for delta in ({"signal": "positive"}, {"growth": "Learned rapidly"}, {"growth": " "},
@@ -458,3 +483,54 @@ class RoundTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 review.check(self.answer | {"decision": self.decision | change},
                              self.case, self.case_id)
+
+
+class DiligenceTests(unittest.TestCase):
+    def setUp(self):
+        self.case = dict(mode="diligence", stage="pre-seed", company="Fictional panels",
+                         sources={"first": "May 1. I asked about energy prices."})
+        self.first = dict(source="first", quote="I asked about energy prices.")
+        self.answer = dict(date="May 1", evidence=[self.first],
+                           miss="A tariff change might make storage viable for small sites.",
+                           countercase="The founder may be repeating the supplier's pitch.",
+                           team=dict(judgment=dict(claim="Chose to investigate tariffs.", choice=self.first),
+                                     growth=None, revisit="Which bills led you to this question?"))
+
+    def check(self, **changes):
+        key, _ = review.prepare(self.case)
+        return review.check(self.answer | dict(case_id=key) | changes, self.case, key)
+
+    def test_one_choice_two_unrelated_choices_then_documented_feedback(self):
+        self.assertIn("Change over time | Not established", self.check())
+        self.case["sources"]["next"] = "June 1. I chose an office."
+        later = dict(source="next", quote=self.case["sources"]["next"])
+        growth = dict(earlier=self.first, later=later, link="Changed focus.", alternative="External advice.")
+        self.assertIn("Change over time | Not established", self.check())
+        with self.assertRaisesRegex(ValueError, "feedback"):
+            self.check(team=self.answer["team"] | dict(growth=growth))
+        self.case["sources"]["next"] = "The operator said stops cost more. So on June 1 I requested downtime logs."
+        growth.update(feedback=dict(source="next", quote="The operator said stops cost more."),
+                      later=dict(source="next", quote="So on June 1 I requested downtime logs."),
+                      link="The operator prompted a switch from tariffs to downtime.")
+        result = self.check(team=self.answer["team"] | dict(growth=growth))
+        self.assertIn(growth["link"], result)
+        self.assertIn("Feedback | next", result)
+        self.assertIn("rate of learning open", result)
+
+    def test_diligence_stays_independent_of_the_vote(self):
+        for stage in ("pre-seed", "seed"):
+            self.case["stage"] = stage
+            _, prompt = review.prepare(self.case)
+            for phrase in ("overlooked possibility", "same observation", "before seeing other reviewers",
+                           "unrelated", "first repeatable test", "held up in use"):
+                self.assertIn(phrase, prompt)
+            self.assertNotIn("Set bet", prompt)
+            self.assertNotIn("Back the bet", self.check())
+        self.assertIn("Observation date | Unknown", self.check(date=None))
+        for delta in (dict(date="July 1"), dict(evidence=[self.first]*2), dict(bet="yes"),
+                      dict(countercase=self.answer["miss"])):
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                self.check(**delta)
+        for delta in (dict(stage="later"), dict(scores=True), dict(pricing=True), dict(prior_vote="yes")):
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                review.prepare(self.case | delta)

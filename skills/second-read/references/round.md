@@ -1,6 +1,16 @@
+## What might I be misreading?
+
+Start with the original records available by the decision date. Keep them private and respect access and clearance rules. Save this read before seeing other reviewers' scores, interpretations, votes or later outcomes. Disclose prior exposure. Two readings in one note count as one review.
+
+Quote one dated observation, preferably a founder choice. If the date or the choice is missing, say so. What possibility might we overlook if we dismissed it? Give the strongest competing explanation for the same observation. At pre-seed, look for a choice that makes a first repeatable test worth attempting. At seed, ask what held up in use and whose decision changed. The stage label adds no evidence.
+
+Check each founder claim against its own passage. Who chose what? For learning, trace the same person's earlier choice, the new information and the later choice it changed. One dated account can describe all three. Label recollections. Test the link separately after checking the quotes. Could coaching, a different assignment or a change of resources explain the shift? If the choices are unrelated or the link is uncertain, leave growth open without penalty. One change leaves the general rate of learning unknown.
+
+End with one question that distinguishes the two explanations. Say which answer would favour each and what would remain uncertain. Stop here for diligence. Add a vote only when asked.
+
 ## Would I back these founders?
 
-For pre-seed and seed, use only what was knowable at the decision date. Write one short note. Open with the idea, then show **one observation, two readings and a vote**. Draft the outlier and skeptical cases separately from the same record before deciding. Give each a sentence or two. Use the questions below to reason and include only what matters to the vote. Keep scores and deal terms for explicit requests.
+For an explicit vote, use the independent read above. Open with the idea, then show **one observation, two readings and a vote**. Use the questions below to reason and include only what matters to the vote. Keep scores and deal terms for explicit requests.
 
 ### What do the founders see that others might miss?
 
@@ -30,7 +40,7 @@ Look for a choice the founder made before success could explain it. A failed att
 - **Problem choice.** What other worthwhile problem could they have pursued? Why did this constraint deserve years of their time? Would the problem still matter if their favourite approach failed?
 - **Independent judgment.** What was the strongest expert objection? Where did they accept it, push back or ask a better question? Give credit for the reasoning either way.
 - **Drawing people in.** Who chose to contribute scarce time, access or responsibility before the team had much to offer? What persuaded them? Separate an introduction, an offer and a commitment. Account for prior relationships and unequal access to networks.
-- **Learning.** Compare the same person's choices before and after feedback. How much did they learn in the time and opportunities available? Who supplied the insight, and could they apply it elsewhere? Consider coaching, resources and rehearsal. Label retrospective testimony. One snapshot leaves the rate of learning unknown.
+- **Learning.** Who supplied the insight? What would demonstrate that the founder can use it elsewhere?
 
 Connect the most telling choice to the scale of the ambition. If the founder kept developing this ability, what harder problem might they eventually handle? State the assumption behind that possibility. Keep it separate from observed growth. Avoid personality grades and predictions based on confidence, polish or pedigree. At seed, look for a prediction and the choice it changed. At pre-seed, the first scientific answer can still lie ahead.
 
@@ -59,13 +69,13 @@ These are two perspectives in one review. For independent drafts, give separate 
 
 ### Which question carries the most weight?
 
-Weigh the evidence in order. First grant technical success. In the first credible use, what becomes possible or changes enough for someone to act after all costs? Start with the user actually observed. Who authorises a change and what is their alternative, including doing nothing? A more attractive buyer you imagined is a separate hypothesis. If the benefit disappears or anyone can deliver it on equal terms, explain why the team could still keep value before giving weight to traction.
+Return to the user actually observed. Would the benefit justify changing course after all costs, even if the alternative improves? A different user is a hypothesis. What could this team keep if peers had the same inputs?
 
-At pre-seed, give most weight to a consequential insight and the team's ability to learn the missing fact. Identify a choice they made, the critical skill or access the first test requires and a credible way to assemble what is missing. A strong reason to try can outweigh incomplete proof. The first reproducible effect may be what the money buys.
+At pre-seed, the first reproducible effect can still lie ahead. Which founder choice suggests they know how to test the idea? Identify any skill or access still needed and how they could obtain it.
 
-At seed, give more weight to what survived integration and changed a real decision. Which prior assumption was tested, who could judge the result in a relevant setting and what did they do differently? If all that exists is a component result or a friendly trial, say which claim it supports. An evaluator can matter before a purchaser. Ask who retains the rights, feedback or know-how that make a second deployment easier even when a peer gets the same inputs.
+At seed, ask what survived integration. Compare a prediction with what the evaluator actually did. A component test can resolve one uncertainty while leaving adoption open. What knowledge or rights would travel to a second site?
 
-At either stage, identify the earliest premise that would make the remaining work irrelevant. Separate missing evidence from contrary evidence. Do not offset a failed premise with unrelated strengths. Name the risk worth financing, what must already be credible, and whose decision changes on the next result. If the stage is unclear or the label is ahead of the work, show both readings.
+Do not offset a failed premise with unrelated strengths. A missing result leaves the question open. A contrary result should change the inference it bears on. If the stage is uncertain, show both readings.
 
 In the decision, explain why the deciding premise outweighs the strongest competing consideration. Would the vote survive if that other consideration improved but the premise stayed the same?
 

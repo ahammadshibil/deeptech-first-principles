@@ -18,9 +18,9 @@ For deep-tech companies, scientific pitches and engineering investment memos, re
 
 Read [What counts as progress in this sector?](references/sectors.md) for those reviews. Use the sections that match the individual asset, component or service. Before scoring the science and company, identify what the specific evidence supports and which step to the customer's decision remains open.
 
-For pre-seed, seed and historical reviews, read [Would you invest?](references/round.md). Open with the idea. What becomes possible if the advance works, for whom and at what scale? Then say whether you would back the founders. Keep the review qualitative. Omit cheque amounts, valuations, dilution and returns unless specifically requested. When asked for scores use the [thesis scorecard](references/pre-seed.md) for ambition, science, differentiation and potential defensibility. Give proof today separately. For related bets, explain what each achieves alone and what only the combination could unlock.
+For early-stage diligence, follow [What might I be misreading?](references/round.md). Read only the dated record before seeing prior assessments. Save one overlooked possibility, its strongest competing explanation from the same observation and one question that separates them. Leave unsupported founder claims open. Keep internal clearance and permission checks in force. End here unless the user requests a vote, scores or terms.
 
-For founder reviews use the seven questions in the round guide, even without a financing discussion. Separate the founders' view from your own extrapolation about what could change for the industry. Distinguish observed growth from potential with and without realistic investor help. Quote one choice if available. Give the outlier case and the skeptical case from the same evidence before voting. Name the assumption that decides your yes or no, the uncertainty you would accept and one question that could change the vote. Present both perspectives in one note. Claim separate reviews only when they actually happened.
+For an explicit investment decision use the questions in the round guide. Start with the idea and separate the founders' view from your own extrapolation. Distinguish observed growth from potential with and without investor help. Name what decides your vote and what could change it. When asked for scores use the [thesis scorecard](references/pre-seed.md). Give proof today separately.
 
 Round mode defaults to a qualitative vote. Set `"scores": true` only for a requested scorecard and `"pricing": true` only for requested deal analysis. Save votes before seeing later evidence. For a comparison of actual offers use `python scripts/review.py --backtest votes.json committee.json` with the same round IDs. Use invest or pass, unpriced for a positive thesis with no offer, and null for an unknown committee decision. Agreement measures alignment with the committee. Assess realized returns separately. Only if requested, `--forecast before.json after.json outcomes.json` compares whole percentages against 1, 0 or null.
 
@@ -29,7 +29,7 @@ Round mode defaults to a qualitative vote. Set `"scores": true` only for a reque
 When Python 3.10+ and file access are available, use the bundled harness for the decisive claim. Resolve `scripts/review.py` from this folder. Use temporary files in an authorized location and keep user data out of the skill folder.
 
 - For an existing case and answer files, run the second command with those files unchanged. Report failed checks and disagreements.
-- For a fresh company review use `"mode": "round"`, `"stage": "pre-seed"` or `"stage": "seed"`, a `company` string and a `sources` map of IDs to original excerpts. Include the team and prior work where supplied. Give the decision and separate proof. Existing `"mode": "pre-seed"` scorecards still run without a stage field. Check additional decisive claims individually.
+- For early-stage diligence use `"mode": "diligence"`, `"stage": "pre-seed"` or `"stage": "seed"`, a `company` string and a `sources` map of IDs to original excerpts. Use `"mode": "round"` for an explicit vote. Existing `"mode": "pre-seed"` scorecards still run without a stage field.
 - For a fresh review, make a case JSON object with a string `claim`, a `sources` map from stable IDs to original text, and optionally a `metric` string with units and direction. Preserve the source wording. Use one claim per case. For deep-tech diligence include `"mode": "deep-tech"` and the relevant context in the source excerpts. This checks one decisive claim within the wider investment review.
 - For multiple material bets in round mode, put each in a separate case using the optional `thesis` string. Keep sources fixed. If their combination creates a distinct capability, review that thesis separately without adding scores or double counting benefits.
 - Run the first command. Use its printed instructions to produce your own JSON answer in the same session. Save that answer and run the second command. Substitute actual paths and quote paths with spaces.
@@ -39,7 +39,7 @@ python scripts/review.py case.json
 python scripts/review.py case.json answer.json
 ```
 
-Append other real answer paths to compare runs. Never invent extra runs. If a quote fails, check the original and disclose the discrepancy. A matching quote still needs to support the conclusion. When execution is unavailable, check passages manually and report that the script did not run.
+Append other real answer paths to compare runs. Never invent extra runs. If a quote fails, check the original and disclose the discrepancy. After validation, reread each founder claim against its own quotes. Verify the actor, sequence and evidence that the feedback changed the next choice. Drop unsupported inferences, report the gap and recheck corrected answers. When execution is unavailable, check passages manually and report that the script did not run.
 
 ## Return one short review
 
