@@ -1,0 +1,10 @@
+{
+  "company": "Kiln Lining Co (fictional)",
+  "mode": "round",
+  "stage": "pre-seed",
+  "sources": {
+    "plant": "The shell accounts for 30% of the gas we use. Before I stop the kiln to fit a lining I need 16% lower gas use per accepted batch, at the same quality and throughput.",
+    "team": "Our bench result is 45% lower steady-state shell loss. After the plant showed us its shutdown cost we asked to see records from short runs. We think warm-up could be faster. We have no measurement yet.",
+    "digest": "The founders report 45% less heat loss through the shell."
+  }
+}

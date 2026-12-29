@@ -1,4 +1,4 @@
-"""Install Deeptech First Principles and Second Read, then run the offline examples."""
+"""Install Deeptech First Principles, then run its offline examples."""
 
 import argparse
 import subprocess
@@ -6,26 +6,33 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SKILLS = ("check-claim", "trace-provenance", "risk-inversion", "second-read", "deeptech-first-principles")
-EXAMPLES = ("case.json", "a.json", "b.json", "c.json")
-DEEP_TECH_EXAMPLES = ("deep-tech.json", "deep-tech-answer.json")
-PRE_SEED_EXAMPLES = ("pre-seed.json", "pre-seed-answer.json")
+SKILL = "deeptech-first-principles"
+GUIDES = ("deep-tech", "pre-seed", "round", "sectors", "check-claim", "trace-provenance", "risk-inversion")
+EXAMPLES = (
+    ("case.json", "a.json", "b.json", "c.json"),
+    ("deep-tech.json", "deep-tech-answer.json"),
+    ("pre-seed.json", "pre-seed-answer.json"),
+    ("round.json", "round-answer.json"),
+)
 
 
 def install(destination):
-    dest = destination.resolve()
-    files = {Path(name, "SKILL.md"): ROOT / "skills" / name / "SKILL.md" for name in SKILLS}
-    metadata = Path("deeptech-first-principles/agents/openai.yaml")
-    files[metadata] = ROOT / "skills" / metadata
-    files[Path("deeptech-first-principles/LICENSE")] = ROOT / "LICENSE"
-    script = Path("second-read/scripts/review.py")
-    files[script] = ROOT / "skills" / script
-    for name in ("deep-tech.md", "pre-seed.md", "round.md", "sectors.md"):
-        guide = Path("second-read/references", name)
-        files[guide] = ROOT / "skills" / guide
-    files[Path("second-read/LICENSE")] = ROOT / "LICENSE"
-    for name in EXAMPLES + DEEP_TECH_EXAMPLES + PRE_SEED_EXAMPLES:
-        files[Path("second-read/examples", name)] = ROOT / "examples" / name
+    destination = destination.resolve()
+    legacy = destination / "second-read"
+    if (legacy / "SKILL.md").is_file():
+        raise ValueError(f"Move {legacy} outside the skills directory before installing. No files changed.")
+
+    dest = destination / SKILL
+    source_dir = ROOT / "skills" / SKILL
+    script = Path("scripts/review.py")
+    files = {Path(name): source_dir / name for name in ("SKILL.md", "agents/openai.yaml", script)}
+    for name in GUIDES:
+        guide = Path("references", f"{name}.md")
+        files[guide] = source_dir / guide
+    files[Path("LICENSE")] = ROOT / "LICENSE"
+    for case in EXAMPLES:
+        for name in case:
+            files[Path("examples", name)] = ROOT / "examples" / name
 
     # Check every destination before writing. Never replace a local edit.
     pending = {}
@@ -48,9 +55,9 @@ def install(destination):
         with target.open("xb") as out:
             out.write(data)
 
-    print(f"Installed {', '.join(SKILLS)} in {dest} ({len(pending)} new files)", flush=True)
-    examples = dest / "second-read" / "examples"
-    for case in (EXAMPLES, DEEP_TECH_EXAMPLES, PRE_SEED_EXAMPLES):
+    print(f"Installed {SKILL} in {destination} ({len(pending)} new files)", flush=True)
+    examples = dest / "examples"
+    for case in EXAMPLES:
         subprocess.run([sys.executable, "-I", dest / script, *(examples / n for n in case)],
                        check=True)
 

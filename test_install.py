@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
+SKILL = "deeptech-first-principles"
 
 
 class InstallTests(unittest.TestCase):
@@ -22,23 +23,10 @@ class InstallTests(unittest.TestCase):
             cwd=self.project, capture_output=True, text=True, encoding="utf-8",
         )
 
-    def test_chat_guide_includes_all_three_skills(self):
+    def test_chat_guide_includes_first_principles(self):
         guide = (ROOT / "SECOND-READ.txt").read_text(encoding="utf-8")
-        deep_tech = ROOT / "skills" / "second-read" / "references" / "deep-tech.md"
-        self.assertIn(deep_tech.read_text(encoding="utf-8").strip(), guide)
-        rubric = deep_tech.with_name("pre-seed.md").read_text(encoding="utf-8").strip()
-        self.assertIn(rubric, guide)
-        self.assertIn(rubric, (ROOT / "README.md").read_text(encoding="utf-8"))
-        round_guide = deep_tech.with_name("round.md").read_text(encoding="utf-8").strip()
-        self.assertIn(round_guide, guide)
-        self.assertIn(round_guide, (ROOT / "README.md").read_text(encoding="utf-8"))
-        sectors = deep_tech.with_name("sectors.md").read_text(encoding="utf-8").strip()
-        self.assertIn(sectors, guide)
-        self.assertIn(sectors, (ROOT / "README.md").read_text(encoding="utf-8"))
-        for skill in ("check-claim", "trace-provenance", "risk-inversion"):
-            with self.subTest(skill=skill):
-                source = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn(source.split("---\n", 2)[2].strip(), guide)
+        source = (ROOT / "skills" / SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn(source.split("---\n", 2)[2].strip(), guide)
 
     def test_project_install_and_rerun(self):
         for folder in (".agents/skills", ".claude/skills"):
@@ -49,61 +37,53 @@ class InstallTests(unittest.TestCase):
                 self.assertIn("Range 40", result.stdout)
                 self.assertIn("deep-tech-answer.json | contradicted", result.stdout)
                 self.assertIn("Potential defensibility | 3/10", result.stdout)
+                self.assertIn("round-answer.json", result.stdout)
                 dest = self.project / folder
-                self.assertEqual((dest / "second-read/references/round.md").read_bytes(),
-                                 (ROOT / "skills/second-read/references/round.md").read_bytes())
-                self.assertEqual((dest / "second-read/references/sectors.md").read_bytes(),
-                                 (ROOT / "skills/second-read/references/sectors.md").read_bytes())
-                self.assertEqual({f.parent.name for f in dest.glob("*/SKILL.md")},
-                                 {"check-claim", "trace-provenance", "risk-inversion", "second-read",
-                                  "deeptech-first-principles"})
-                skill = Path("deeptech-first-principles")
-                for name in ("SKILL.md", "agents/openai.yaml"):
-                    self.assertEqual((dest / skill / name).read_bytes(),
-                                     (ROOT / "skills" / skill / name).read_bytes())
-                self.assertEqual((dest / skill / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-                prompt = subprocess.check_output(
-                    [sys.executable, "-I", "scripts/review.py", "examples/case.json"],
-                    cwd=dest / "second-read",
-                )
-                self.assertEqual(prompt, subprocess.check_output(
-                    [sys.executable, "-I", "review.py", "examples/case.json"], cwd=ROOT))
-                deep_prompt = subprocess.check_output(
-                    [sys.executable, "-I", "scripts/review.py", "examples/deep-tech.json"],
-                    cwd=dest / "second-read",
-                )
-                self.assertEqual(deep_prompt, subprocess.check_output(
-                    [sys.executable, "-I", "review.py", "examples/deep-tech.json"], cwd=ROOT))
+                skill = dest / SKILL
+                self.assertEqual(list(dest.rglob("SKILL.md")), [skill / "SKILL.md"])
+                source = ROOT / "skills" / SKILL
+                for name in ("SKILL.md", "agents/openai.yaml", "scripts/review.py"):
+                    self.assertEqual((skill / name).read_bytes(), (source / name).read_bytes())
+                for guide in (source / "references").glob("*.md"):
+                    self.assertEqual((skill / "references" / guide.name).read_bytes(), guide.read_bytes())
+                self.assertEqual((skill / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+                for example in ("case", "deep-tech", "pre-seed", "round"):
+                    case = f"examples/{example}.json"
+                    prompt = subprocess.check_output(
+                        [sys.executable, "-I", "scripts/review.py", case], cwd=skill)
+                    self.assertEqual(prompt, subprocess.check_output(
+                        [sys.executable, "-I", "review.py", case], cwd=ROOT))
                 again = self.run_install(folder)
                 self.assertEqual(again.returncode, 0, again.stderr)
                 self.assertIn("0 new files", again.stdout)
 
     def test_conflict_stops_before_any_copy(self):
         dest = self.project / ".agents" / "skills"
-        existing = dest / "risk-inversion" / "SKILL.md"
+        existing = dest / SKILL / "examples" / "round-answer.json"
         existing.parent.mkdir(parents=True)
         existing.write_text("my local skill", encoding="utf-8")
         result = self.run_install(dest)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Different file", result.stderr)
         self.assertEqual(existing.read_text(encoding="utf-8"), "my local skill")
-        self.assertEqual(list(dest.iterdir()), [existing.parent])
+        self.assertEqual([p for p in dest.rglob("*") if p.is_file()], [existing])
 
-    def test_existing_second_read_install_can_add_first_principles(self):
+    def test_active_second_read_stops_before_any_copy(self):
         dest = self.project / ".agents" / "skills"
         original = dest / "second-read" / "SKILL.md"
         original.parent.mkdir(parents=True)
-        data = (ROOT / "skills/second-read/SKILL.md").read_bytes()
+        data = b"my old review skill"
         original.write_bytes(data)
         result = self.run_install(dest)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("outside", result.stderr)
         self.assertEqual(original.read_bytes(), data)
-        self.assertTrue((dest / "deeptech-first-principles/agents/openai.yaml").is_file())
+        self.assertEqual(list(dest.iterdir()), [original.parent])
 
     def test_blocked_directory_does_not_leave_a_partial_install(self):
         dest = self.project / ".agents" / "skills"
         dest.mkdir(parents=True)
-        blocked = dest / "second-read"
+        blocked = dest / SKILL
         blocked.write_text("unrelated", encoding="utf-8")
         result = self.run_install(dest)
         self.assertNotEqual(result.returncode, 0)

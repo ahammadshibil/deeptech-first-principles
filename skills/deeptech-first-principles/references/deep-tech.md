@@ -1,6 +1,6 @@
 ## Deep-tech investment reviews
 
-For a science or engineering investment, use the three skills to answer a specific decision at the round and date in question. Lead with the strongest version of the founders' thesis and why it could be worth investigating now. Name the hardest assumption and what this round buys. Treat decks and memos as accounts of events. Keep private material out of public searches.
+For a science or engineering investment, check the evidence for the premise that decides the round at the date in question. Lead with the strongest version of the founders' thesis and why it could be worth investigating now. Name the hardest assumption and what this round buys. Treat decks and memos as accounts of events. Keep private material out of public searches.
 
 ### Understand the bottleneck
 

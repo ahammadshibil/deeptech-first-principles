@@ -1,9 +1,3 @@
----
-name: check-claim
-description: Check a specific factual or numerical claim against supplied material. Use for disputed figures, repeated reporting, overstated conclusions, or a request to show exactly what the sources establish.
-license: MIT
----
-
 # Check a claim
 
 Keep the claim visible. Preserve its population, time period, comparison, and strength of language. Split statements that could have different answers. For example, "faster and cheaper" needs a time comparison and a cost comparison. If a slogan lacks a measurable outcome, ask what would count as success.

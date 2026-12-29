@@ -1,9 +1,3 @@
----
-name: trace-provenance
-description: Trace who produced a result, whether sources are independent, and which research, patent, or funding records actually connect a person to an organization. Use for origin, attribution, and diligence questions.
-license: MIT
----
-
 # Trace provenance
 
 Start with the exact link in question and the date it needs to hold. A person can be connected to a result in several ways. Verify each relationship separately.
@@ -21,6 +15,6 @@ Use only the relevant branches. For each record, mark the link as documented, in
 
 ## Show the result
 
-Lead with the strongest supported link and the most consequential gap. Give a compact table with the record ID and date, parties, relationship, and its limit. Group sources that trace to the same event. State how many distinct observations you can establish and which, if any, are independent of the claimant. For each gap that could change the decision, name the record or observation that would resolve it.
+Lead with the strongest supported link and the most consequential gap. For a source audit give a compact table with the record ID and date, parties, relationship, and its limit. Group sources that trace to the same event. State how many distinct observations you can establish and which, if any, are independent of the claimant. For each gap that could change the decision, name the record or observation that would resolve it.
 
 **Example.** A university lists a researcher as inventor. A startup later lists that researcher as a cofounder. Both records can be accurate while the startup's rights remain unknown. A dated agreement naming the startup and covering the intended use would address that gap.

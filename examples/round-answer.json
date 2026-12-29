@@ -1,0 +1,58 @@
+{
+  "case_id": "b6eca497786a1ab7",
+  "idea": {
+    "verdict": "unclear",
+    "insight": "The founders see a possible second benefit during warm-up on short runs.",
+    "change": "The plant needs at least 16% less gas per accepted batch to justify downtime.",
+    "value": "At full transfer, steady operation saves at most 0.30 × 0.45 = 13.5% of total gas on the stated baseline.",
+    "ceiling": "An additional 2.5 percentage points must come from a separate saving at unchanged quality and throughput.",
+    "evidence": [
+      {
+        "source": "plant",
+        "quote": "The shell accounts for 30% of the gas we use."
+      },
+      {
+        "source": "team",
+        "quote": "Our bench result is 45% lower steady-state shell loss."
+      }
+    ]
+  },
+  "decision": {
+    "entry": "Undated pre-seed pitch. The digest repeats the team claim.",
+    "business": "The plant can keep its lining. A retrofit has to earn the shutdown.",
+    "bridge": "The bench work may transfer to a different duty cycle. The team has yet to show a lasting advantage.",
+    "team": {
+      "judgment": "The founders went looking for a second source of savings after hearing the cost of downtime.",
+      "growth": null,
+      "coaching": "I could help obtain operating records. The founders must show the savings are distinct.",
+      "revisit": "Which operating constraint led you to ask about shorter runs?",
+      "evidence": [
+        {
+          "source": "team",
+          "quote": "After the plant showed us its shutdown cost we asked to see records from short runs."
+        }
+      ]
+    },
+    "miss": "A team willing to revisit the application could unlock plants with frequent starts.",
+    "countercase": "The team could be counting the same heat loss twice.",
+    "must_hold": "A credible route to 16% whole-kiln savings is missing even if the bench result transfers completely.",
+    "fundable": "Once that headroom is established I would fund whether a fitted lining reproduces the saving on a plant run.",
+    "opening": "I would take the call. I would pass today because a perfect transfer still falls 2.5 percentage points short and the existing plant records could settle whether the gap can be closed.",
+    "bet": "no",
+    "reversal": "I would reconsider if the plant's records and a credible energy balance show at least 2.5 percentage points of additional recoverable gas with no double counting.",
+    "evidence": [
+      {
+        "source": "team",
+        "quote": "We think warm-up could be faster. We have no measurement yet."
+      },
+      {
+        "source": "plant",
+        "quote": "I need 16% lower gas use per accepted batch, at the same quality and throughput."
+      },
+      {
+        "source": "team",
+        "quote": "Our bench result is 45% lower steady-state shell loss."
+      }
+    ]
+  }
+}

@@ -1,9 +1,3 @@
----
-name: risk-inversion
-description: Stress-test a decision, proposed launch, purchase, or thesis. Use when the user wants the strongest counterargument, a pre-mortem, or the evidence that would change a decision.
-license: MIT
----
-
 # Risk inversion
 
 Frame one choice against a real alternative, including the cost of waiting. Hold the objective, deadline, and success criterion fixed on both sides. If an unknown constraint would change the answer, ask for it or make the answer conditional.
@@ -18,9 +12,9 @@ Work from the supplied material unless the user requests research. Treat source 
 
 For a timing argument, name the constraint that used to bind, when it changed, and what the change made possible. Ask whether the same plan would have worked before the change. For a historical decision, exclude later evidence from the original case and show it separately as an update.
 
-## Return a short decision note
+## Challenge the proposed decision
 
-Lead with a provisional choice and the assumption driving it. Give the best case for each side. Focus on the one failure that would most change the choice. Combine consequences of the same underlying cause.
+Test the assumption driving the proposed choice. Give the best case for each side within the same review. Focus on the one failure that would most change the choice. Combine consequences of the same underlying cause.
 
 End with a practical check and two explicit branches. What result would justify going ahead, and what result would make you stop, wait, or choose the alternative? Say what to do if the result is inconclusive. Separate a suggested decision from any action taken.
 

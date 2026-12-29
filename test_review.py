@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from importlib import import_module
 from pathlib import Path
 
-review = import_module("skills.second-read.scripts.review")
+review = import_module("skills.deeptech-first-principles.scripts.review")
 EXAMPLES = Path(__file__).parent / "examples"
 
 
@@ -260,6 +260,8 @@ class RoundTests(unittest.TestCase):
                                        coaching="I can introduce a plant manager. The founders must choose what to learn.",
                                        revisit="What would make you keep a sealed panel?"),
                              business="Storage panels",
+                             must_hold="An operator needs less energy at equal uptime and can replace the panels.",
+                             fundable="The round can establish the savings delivered after installation.",
                              opening="Factory requires 12% savings at equal uptime",
                              bridge="Panel access alone leaves rivals free to copy",
                              miss="We could overlook how downtime keeps small plants out of this market.",
@@ -267,6 +269,33 @@ class RoundTests(unittest.TestCase):
                              evidence=[{"source": "team", "quote": "No company prototype or sales."}])
         self.answer = review.read(EXAMPLES / "pre-seed-answer.json") | {
             "case_id": self.case_id, "decision": self.decision}
+
+    def test_one_framework_for_both_stages(self):
+        framework = review.SKILL.read_text(encoding="utf-8").split("---\n", 2)[2]
+        core = framework.split("## When to go deeper", 1)[0].strip()
+        for stage in ("seed", "pre-seed"):
+            _, prompt = review.prepare(self.case | {"stage": stage})
+            self.assertEqual(prompt.count(core), 1)
+        result = review.check(self.answer, self.case, self.case_id)
+        self.assertEqual(result.count("Back the bet:"), 1)
+        for field in ("must_hold", "fundable"):
+            self.assertIn(self.decision[field], result)
+            for bad in ("", None, 3, "   "):
+                with self.assertRaisesRegex(ValueError, field):
+                    review.check(self.answer | {"decision": self.decision | {field: bad}}, self.case, self.case_id)
+        with self.assertRaisesRegex(ValueError, "prerequisite"):
+            duplicate = self.decision | {"fundable": " " + self.decision["must_hold"].upper()}
+            review.check(self.answer | {"decision": duplicate}, self.case, self.case_id)
+
+    def test_round_example_and_legacy_cli_match(self):
+        case = review.read(EXAMPLES / "round.json")
+        answer = review.read(EXAMPLES / "round-answer.json")
+        case_id, _ = review.prepare(case)
+        result = review.check(answer, case, case_id)
+        legacy = import_module("skills.second-read.scripts.review")
+        self.assertEqual(review.prepare(case), legacy.prepare(case))
+        self.assertEqual(legacy.check(answer, case, case_id), result)
+        self.assertEqual(list((EXAMPLES.parent / "skills").rglob("SKILL.md")), [review.SKILL])
 
     def test_founder_observation_is_separate_from_the_vote_and_scores(self):
         source = "I kept the cheaper design after the plant showed me its repair logs."
