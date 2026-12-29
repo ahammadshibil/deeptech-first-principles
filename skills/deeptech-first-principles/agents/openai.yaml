@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deeptech First Principles"
+  short_description: "Test a deeptech thesis and decide what the round must prove"
+  default_prompt: "Use $deeptech-first-principles to assess this pitch, identify the decisive unknown and explain what the next cheque should prove."

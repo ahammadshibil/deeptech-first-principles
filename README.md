@@ -1,13 +1,54 @@
-# Second Read
+# Deeptech First Principles
+
+**If the science works, what changes? Who gets to build a company around it? What should the next cheque prove?**
+
+I wrote [Deeptech in First Principles](https://ahammadshibil.com/book/) to put the questions I ask about deeptech in one place. This repo lets you use them on a paper, a pitch or an investment decision.
+
+| What you want to do | Start here |
+| --- | --- |
+| Work out what a breakthrough makes possible, who benefits and where a company could sit | [`$deeptech-first-principles`](skills/deeptech-first-principles/SKILL.md) |
+| Check the sources, challenge the strongest inference and find what could change your mind | [`$second-read`](skills/second-read/SKILL.md) |
+| Check one claim, trace its source or test a decision | [Check Claim](skills/check-claim/SKILL.md) · [Trace Provenance](skills/trace-provenance/SKILL.md) · [Risk Inversion](skills/risk-inversion/SKILL.md) |
+
+## Try it on a pitch
+
+In a coding assistant, [install the skills](#install-in-a-coding-project). In a web chat, attach the [standalone skill](https://raw.githubusercontent.com/ahammadshibil/deeptech-first-principles/main/skills/deeptech-first-principles/SKILL.md) and your source material. The skill runs in your own assistant.
+
+```text
+Use $deeptech-first-principles on this pre-seed pitch.
+If their claim holds, what changes for the customer?
+What could the team own? Would you take a first call?
+Give me the one question that could change your answer.
+```
+
+### A fictional example
+
+A team says its new kiln lining cuts steady-state heat loss through the shell by **45%**. A ceramics plant tells us the shell accounts for **30%** of its gas use. Shutting down for a retrofit makes sense only if gas use per accepted batch falls by **16%** at the same quality and throughput.
+
+I’d still take the call. Even if the lab improvement carried over to every unit of gas lost through the shell, the saving would be **0.45 × 0.30 = 13.5%**. The founders think the kiln will warm up faster on short runs. They haven’t measured that yet.
+
+**What would I ask?** Can the plant’s operating logs account for the remaining 2.5 percentage points without counting the same saving twice?
+
+That question changes the work I’d fund first. A successful demonstration on short runs might open a market even if continuous plants have little reason to switch.
+
+## Use the two skills together
+
+Give each skill the original material in a separate conversation. First Principles works out what would have to be true. Second Read checks what the material actually establishes. Compare the two answers and ask which disagreement changes the next step.
+
+The framework draws on the book’s [two frontiers](https://ahammadshibil.com/book/chapter-2/), [company design](https://ahammadshibil.com/book/chapter-6/), [acceptance ladder](https://ahammadshibil.com/book/chapter-7/), [death variable](https://ahammadshibil.com/book/chapter-8/), [capital allocation](https://ahammadshibil.com/book/chapter-10/) and [founder judgement](https://ahammadshibil.com/book/chapter-13/).
+
+Already using Second Read? Copy just [`skills/deeptech-first-principles/`](skills/deeptech-first-principles/) into your assistant’s skills directory. Keep your existing `second-read` folder, `$second-read` command, [chat guide](SECOND-READ.txt) and Python workflow. The new standalone skill needs no Python or external tools.
+
+## Second Read
 
 **Give your AI a claim, a pile of sources, or a decision you’re about to make. Get back the evidence that could change your mind.**
 
-## ChatGPT and Claude on the web
+### Second Read in ChatGPT and Claude on the web
 
 **Paste this into a chat**, then attach a report or paste the material you want reviewed. No terminal, installation, or GitHub account needed.
 
 ```text
-Use all three skills from https://github.com/ahammadshibil/second-read in this chat.
+Use Second Read and its three companion skills from https://github.com/ahammadshibil/deeptech-first-principles in this chat.
 Check my claims against exact quotes and numbers, trace independent sources,
 and give the strongest counterargument and what would change the decision.
 For deep tech, trace the science to the product and the advantage the
@@ -24,7 +65,7 @@ If the link won't open, say so and use those steps. If I haven't shared
 anything to review yet, ask me for it.
 ```
 
-**If your chat can’t open GitHub**, [open SECOND-READ.txt](https://raw.githubusercontent.com/ahammadshibil/second-read/main/SECOND-READ.txt) yourself and paste the text into your chat or save and attach it. This one file contains all three skills and a demo. Try asking **“Use Second Read on this report. What would change your recommendation?”**
+**If your chat can’t open GitHub**, [open SECOND-READ.txt](https://raw.githubusercontent.com/ahammadshibil/deeptech-first-principles/main/SECOND-READ.txt) yourself and paste the text into your chat or save and attach it. This one file contains all three skills and a demo. Try asking **“Use Second Read on this report. What would change your recommendation?”**
 
 **To reuse it across chats**, add [SECOND-READ.txt](SECOND-READ.txt) as a file in a [ChatGPT Project](https://help.openai.com/en/articles/10169521) or [Claude Project](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects). Add this line to the project instructions.
 
@@ -49,7 +90,7 @@ For an early company, use [the seven questions](#would-i-back-these-founders) be
 **For a historical investment review**, start with the original offer, memo and meeting notes. Keep later reports separate until you save the votes.
 
 ```text
-Use Second Read at https://github.com/ahammadshibil/second-read.
+Use Second Read at https://github.com/ahammadshibil/deeptech-first-principles.
 First judge the idea. What would the best alternative still leave impossible?
 Give the upside before opening the team, traction and financing records.
 Which decision was theirs? What changed in how they thought? What could I help with?
@@ -64,7 +105,7 @@ Never use deadline accuracy to grade the investment.
 Paste this with a deck, research note or investment memo in a chat that can read links.
 
 ```text
-Use https://github.com/ahammadshibil/second-read for deep-tech diligence.
+Use https://github.com/ahammadshibil/deeptech-first-principles for deep-tech diligence.
 What assumption could be wrong? If the advance works, what would change
 for users even if the company captured little of that value?
 What is scientifically hard here? What has this team actually solved?
@@ -271,12 +312,12 @@ The error count fell 40%. So did order volume. The rate stayed flat. Both report
 ## Install in a coding project
 
 ```text
-Install https://github.com/ahammadshibil/second-read in this project.
-Follow the README. Use all three skills and the review harness on the
+Install https://github.com/ahammadshibil/deeptech-first-principles in this project.
+Follow the README. Use Second Read and its review harness on the
 included example, then show me how to run Second Read on my own files.
 ```
 
-Once installed, try **“Use Second Read on this report. Which claim changes the decision?”** In Codex you can also use `$second-read`. In Claude Code use `/second-read`.
+Once installed, try `$deeptech-first-principles` with a research finding or a pitch. For a separate evidence check, try **“Use Second Read on this report. Which claim changes the decision?”** In Codex you can also use `$second-read`. In Claude Code use `/second-read`.
 
 Your assistant needs repository access and permission to write project files for a persistent install. The offline harness uses Python 3.10+ with no third-party packages. A chat that can only read links can still use the three skills in the current conversation.
 
@@ -284,7 +325,7 @@ Your assistant needs repository access and permission to write project files for
 
 Only follow these installation steps when the user asks for a coding project installation. Use the current project by default. Keep the installation project-local unless the user asks for a personal installation.
 
-1. Obtain a clean checkout with `git clone --depth 1 https://github.com/ahammadshibil/second-read.git` in a temporary directory, or extract the [ZIP](https://github.com/ahammadshibil/second-read/archive/refs/heads/main.zip). Inspect [install.py](install.py) and [the harness](skills/second-read/scripts/review.py) before running them.
+1. Obtain a clean checkout with `git clone --depth 1 https://github.com/ahammadshibil/deeptech-first-principles.git` in a temporary directory, or extract the [ZIP](https://github.com/ahammadshibil/deeptech-first-principles/archive/refs/heads/main.zip). Inspect [install.py](install.py) and [the harness](skills/second-read/scripts/review.py) before running them.
 2. From the **target project**, run the command below for your host. Replace `<checkout>` with the absolute path to the downloaded repo. Use `python3` or `py -3` if needed. Choose one destination. For another Agent Skills host, substitute its documented project skills directory.
 
 | Host | Command |
@@ -292,12 +333,12 @@ Only follow these installation steps when the user asks for a coding project ins
 | [Codex](https://learn.chatgpt.com/docs/build-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/) or [GitHub Copilot](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) | `python -I "<checkout>/install.py" .agents/skills` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python -I "<checkout>/install.py" .claude/skills` |
 
-3. The installer copies the three skills and the [Second Read command](skills/second-read/SKILL.md), including the investment guides, the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and each investment example reports `1/1 files passed`.
+3. The installer copies Deeptech First Principles, three evidence skills and the [Second Read command](skills/second-read/SKILL.md), including the investment guides, the harness, license and synthetic examples. It skips identical files and stops on conflicting files. Respect any conflict. Verify the first demo reports `3/3 files passed` and `Range 40`, and each investment example reports `1/1 files passed`.
 4. Read the installed `second-read/SKILL.md` and its three companions directly so you can use them immediately. Apply them to the user's material or [the example](examples/case.json). For the example, explain how answer C can pass the quote check and still be wrong. Report the destination, checks actually run, and how to invoke the command. If the host caches its skill list, mention that a fresh session may be needed for discovery.
 
-**Limited access.** If you can write files but cannot run Python, copy the four folders under [skills/](skills/) together, preserving existing files. Copy `examples/` and `LICENSE` into the installed `second-read/` folder. Explain that the harness remains untested. If persistent installation is unavailable, use the in-chat review above.
+**Limited access.** If you can write files but cannot run Python, copy the five folders under [skills/](skills/) together, preserving existing files. Copy `examples/` and `LICENSE` into the installed `second-read/` folder. Explain that the harness remains untested. If persistent installation is unavailable, use the in-chat review above.
 
-Each individual skill follows the [Agent Skills format](https://agentskills.io/specification) and works on its own. The `second-read` command uses all three together.
+Each individual skill follows the [Agent Skills format](https://agentskills.io/specification) and works on its own. The `second-read` command combines the three evidence skills. The `deeptech-first-principles` skill runs independently.
 
 ## Would your AI give the same answer twice?
 

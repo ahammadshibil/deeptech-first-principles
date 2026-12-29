@@ -55,7 +55,13 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual((dest / "second-read/references/sectors.md").read_bytes(),
                                  (ROOT / "skills/second-read/references/sectors.md").read_bytes())
                 self.assertEqual({f.parent.name for f in dest.glob("*/SKILL.md")},
-                                 {"check-claim", "trace-provenance", "risk-inversion", "second-read"})
+                                 {"check-claim", "trace-provenance", "risk-inversion", "second-read",
+                                  "deeptech-first-principles"})
+                skill = Path("deeptech-first-principles")
+                for name in ("SKILL.md", "agents/openai.yaml"):
+                    self.assertEqual((dest / skill / name).read_bytes(),
+                                     (ROOT / "skills" / skill / name).read_bytes())
+                self.assertEqual((dest / skill / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
                 prompt = subprocess.check_output(
                     [sys.executable, "-I", "scripts/review.py", "examples/case.json"],
                     cwd=dest / "second-read",
@@ -82,6 +88,17 @@ class InstallTests(unittest.TestCase):
         self.assertIn("Different file", result.stderr)
         self.assertEqual(existing.read_text(encoding="utf-8"), "my local skill")
         self.assertEqual(list(dest.iterdir()), [existing.parent])
+
+    def test_existing_second_read_install_can_add_first_principles(self):
+        dest = self.project / ".agents" / "skills"
+        original = dest / "second-read" / "SKILL.md"
+        original.parent.mkdir(parents=True)
+        data = (ROOT / "skills/second-read/SKILL.md").read_bytes()
+        original.write_bytes(data)
+        result = self.run_install(dest)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(original.read_bytes(), data)
+        self.assertTrue((dest / "deeptech-first-principles/agents/openai.yaml").is_file())
 
     def test_blocked_directory_does_not_leave_a_partial_install(self):
         dest = self.project / ".agents" / "skills"

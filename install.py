@@ -1,4 +1,4 @@
-"""Install the Second Read skills and run their offline example."""
+"""Install Deeptech First Principles and Second Read, then run the offline examples."""
 
 import argparse
 import subprocess
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SKILLS = ("check-claim", "trace-provenance", "risk-inversion", "second-read")
+SKILLS = ("check-claim", "trace-provenance", "risk-inversion", "second-read", "deeptech-first-principles")
 EXAMPLES = ("case.json", "a.json", "b.json", "c.json")
 DEEP_TECH_EXAMPLES = ("deep-tech.json", "deep-tech-answer.json")
 PRE_SEED_EXAMPLES = ("pre-seed.json", "pre-seed-answer.json")
@@ -15,6 +15,9 @@ PRE_SEED_EXAMPLES = ("pre-seed.json", "pre-seed-answer.json")
 def install(destination):
     dest = destination.resolve()
     files = {Path(name, "SKILL.md"): ROOT / "skills" / name / "SKILL.md" for name in SKILLS}
+    metadata = Path("deeptech-first-principles/agents/openai.yaml")
+    files[metadata] = ROOT / "skills" / metadata
+    files[Path("deeptech-first-principles/LICENSE")] = ROOT / "LICENSE"
     script = Path("second-read/scripts/review.py")
     files[script] = ROOT / "skills" / script
     for name in ("deep-tech.md", "pre-seed.md", "round.md", "sectors.md"):
