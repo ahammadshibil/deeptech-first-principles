@@ -95,7 +95,8 @@ each formatted {{"source":"ID","quote":"contiguous original passage"}}."""
 In insight distinguish what the founders believe from your own inference.
 In ceiling describe the largest credible change in the industry and its limit.
 Add a decision object with short strings named {", ".join(DECISION_FIELDS)}.
-In entry state the date, stage and limits. Use business for the named thesis and
+In entry state the date, stage, limits and any fund constraint to check before contact.
+Keep the founding bet independent of fund fit. Use business for the named thesis and
 who captures the benefit. In bridge explain what could endure even if the first plan fails.
 Use an object for decision.team with these fields and no founder rating:
 - judgment: a choice that shows how the founder came to see this problem. What did
@@ -114,7 +115,8 @@ In miss explain how this clue could reveal an exceptional founder and what could
 change for the industry. Mark future abilities as conjecture.
 In countercase give the strongest other reading of that clue and explain how we
 could mistake the story for an advantage. Address the idea if founder evidence is absent.
-In opening name the assumption that decides the vote and which uncertainty is worth
+In opening explain what could still distinguish the founders if a rival meets the same requirement.
+Name the assumption that decides the vote and which uncertainty is worth
 taking. Set bet to yes or no at the decision date. In reversal say what would flip it."""
         if case.get("pricing"):
             prompt += """

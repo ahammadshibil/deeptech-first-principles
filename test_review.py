@@ -359,6 +359,12 @@ class RoundTests(unittest.TestCase):
         for scored in (False, True):
             packet = case | {"scores": True} if scored else case
             key, prompt = review.prepare(packet)
+            self.assertIn("fund constraint to check before contact", prompt)
+            self.assertIn("independent of fund fit", prompt)
+            self.assertIn("first phase even if the final product slips", prompt)
+            self.assertIn("where would it lose", prompt)
+            self.assertIn("why someone would change now", prompt)
+            self.assertIn("if a rival meets the same requirement", prompt)
             self.assertNotIn("Calculate the initial stake", prompt)
             self.assertNotIn("call to invest", prompt)
             answer = self.answer | {"decision": decision, "case_id": key}

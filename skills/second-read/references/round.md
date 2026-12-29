@@ -10,6 +10,10 @@ State their view of how the world works in words they would recognise. What do c
 
 Who is stuck today and what does that cost them? Let the best alternative keep improving. What would still be impossible, unaffordable or inaccessible? A small market can reflect a binding constraint. Say whether the idea is worth pursuing (**yes, no or unclear**) before considering pedigree, traction, ownership or timetable. Use separate records if available. Reopen the idea verdict when evidence changes the premise or its consequences.
 
+Where the best alternative changes with use or duration, compare two plausible cases. In which could this win, where would it lose and how often does each arise? Keep the size of the opportunity open when the split is unknown. Ask separately whether it works, why someone would change now and why a capable rival cannot deliver the same benefit. Evidence travels only as far as the user, product and conditions it tested. Compare the closest product pursuing the same outcome as well as today's workaround. If no rival is documented, make the comparison hypothetical. What have users already spent, tried or changed?
+
+For a long programme, what could someone learn, qualify or buy during the first phase even if the final product slips? Distinguish an option from an order. If local costs matter, identify the source of the advantage and who controls the dependency.
+
 ### How extraordinary could the outcome be?
 
 Grant only the central advance. Keep everything else realistic. Trace the smallest meaningful benefit to the largest change it could plausibly cause. Could an excluded user participate, an incumbent lose a structural advantage or a new industry form? Name the next bottleneck. One use can matter enormously. Separate the value created for others from what the company might keep.
@@ -56,6 +60,10 @@ These are two perspectives in one review. For independent drafts, give separate 
 ### Would we back them today, and why?
 
 Give a **yes or no** at the review date. Name the assumption that decides it. If both perspectives point to the same vote, explain why the strongest objection leaves it intact. Which uncertainty would you accept, what must already be true and what do we lose by waiting? Separate doubt about the idea from doubt about the team. Cover execution only when it changes the vote. A specialist may be the right judge years before a buyer.
+
+Explain the vote against a rival that can meet the same basic requirement. Which specific founder insight or choice could still matter? A pilot can reveal access while leaving that question open. If voting no, explain why this is a poor risk to fund today. Avoid requiring a paid pilot, a future price or the completed result that this round would investigate.
+
+Keep fund fit separate from the founding bet. When the record suggests direct product and customer overlap with a holding, or an exception to an entry preference, request internal clearance before contact. A shared sector is insufficient. A partial list cannot establish clearance. Distinguish prior capital, the whole round and the cheque sought from this investor. An unverified preference cannot establish a prohibition.
 
 End with one question that separates the competing explanations. Name the observation that would reverse your vote and what remains open if the answer is ambiguous. A second meeting is optional. Disclose prior familiarity and missing evidence.
 
