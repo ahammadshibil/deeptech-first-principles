@@ -57,6 +57,18 @@ These are two perspectives in one review. For independent drafts, give separate 
 - **Skeptical case.** The founder may have changed the pitch alone. The same equipment might still require a shutdown to install and repair.
 - **My vote.** Yes. I would take the risk that the design needs to change because the founder went looking for evidence at a second plant. I would reverse if the relevant shutdowns were unavoidable regardless of equipment choice. What caused the last stop and which part could a different design have prevented?
 
+### Which question carries the most weight?
+
+Weigh the evidence in order. First grant technical success. In the first credible use, what becomes possible or changes enough for someone to act after all costs? Start with the user actually observed. Who authorises a change and what is their alternative, including doing nothing? A more attractive buyer you imagined is a separate hypothesis. If the benefit disappears or anyone can deliver it on equal terms, explain why the team could still keep value before giving weight to traction.
+
+At pre-seed, give most weight to a consequential insight and the team's ability to learn the missing fact. Identify a choice they made, the critical skill or access the first test requires and a credible way to assemble what is missing. A strong reason to try can outweigh incomplete proof. The first reproducible effect may be what the money buys.
+
+At seed, give more weight to what survived integration and changed a real decision. Which prior assumption was tested, who could judge the result in a relevant setting and what did they do differently? If all that exists is a component result or a friendly trial, say which claim it supports. An evaluator can matter before a purchaser. Ask who retains the rights, feedback or know-how that make a second deployment easier even when a peer gets the same inputs.
+
+At either stage, identify the earliest premise that would make the remaining work irrelevant. Separate missing evidence from contrary evidence. Do not offset a failed premise with unrelated strengths. Name the risk worth financing, what must already be credible, and whose decision changes on the next result. If the stage is unclear or the label is ahead of the work, show both readings.
+
+In the decision, explain why the deciding premise outweighs the strongest competing consideration. Would the vote survive if that other consideration improved but the premise stayed the same?
+
 ### Would we back them today, and why?
 
 Give a **yes or no** at the review date. Name the assumption that decides it. If both perspectives point to the same vote, explain why the strongest objection leaves it intact. Which uncertainty would you accept, what must already be true and what do we lose by waiting? Separate doubt about the idea from doubt about the team. Cover execution only when it changes the vote. A specialist may be the right judge years before a buyer.

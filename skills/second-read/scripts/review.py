@@ -116,8 +116,9 @@ change for the industry. Mark future abilities as conjecture.
 In countercase give the strongest other reading of that clue and explain how we
 could mistake the story for an advantage. Address the idea if founder evidence is absent.
 In opening explain what could still distinguish the founders if a rival meets the same requirement.
-Name the assumption that decides the vote and which uncertainty is worth
-taking. Set bet to yes or no at the decision date. In reversal say what would flip it."""
+Explain why the deciding premise outweighs the strongest competing consideration at this stage.
+Name the risk this round can fund and the evidence you would need first. In reversal say
+who would act on the next result and what would change their decision. Set bet to yes or no at the decision date. Give the finding that would flip it."""
         if case.get("pricing"):
             prompt += """
 In decision set call to invest, pass or unpriced and give a nonempty price explanation.

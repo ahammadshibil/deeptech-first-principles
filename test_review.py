@@ -353,6 +353,15 @@ class RoundTests(unittest.TestCase):
             self.assertIn("Potential defensibility | 3/10", output)
             self.assertIn(case["stage"].capitalize() + " | Back the bet: yes | Cheque: unpriced", output)
 
+    def test_relative_weight_in_both_round_prompts(self):
+        for stage in ("pre-seed", "seed"):
+            _, prompt = review.prepare(self.case | {"stage": stage})
+            for phrase in ("user actually observed", "first reproducible effect",
+                           "what survived integration", "Do not offset a failed premise",
+                           "deciding premise outweighs the strongest competing consideration",
+                           "who would act on the next result"):
+                self.assertIn(phrase, prompt)
+
     def test_round_defaults_to_a_qualitative_vote(self):
         case = {k: v for k, v in self.case.items() if k not in ("pricing", "scores")}
         decision = {k: v for k, v in self.decision.items() if k not in ("call", "price")}
