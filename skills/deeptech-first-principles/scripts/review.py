@@ -119,8 +119,7 @@ In miss explain the strongest opportunity we could overlook. Where the observati
 supports it, connect the founders' judgement to the size of that change.
 In countercase give the strongest other reading of that clue and explain how we
 could mistake the story for an advantage. Address the idea if founder evidence is absent.
-In must_hold name the prerequisite, assess its evidence and explain why it cannot
-wait until the end of this round. In fundable state
+In must_hold name the prerequisite and assess its evidence today. In fundable state
 which risk the round can resolve and whose decision would change, or why none is
 worth financing yet. In opening explain which consideration outweighs the other
 at this stage. Set bet to yes or no today. In reversal name the result that would
